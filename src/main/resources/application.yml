@@ -1,0 +1,4 @@
+app:
+  github:
+    base-url: https://api.github.com
+    token: ${GITHUB_TOKEN:}  # optional PAT
