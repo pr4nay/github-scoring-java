@@ -3,6 +3,7 @@ package com.application.github.scoring;
 import com.application.github.scoring.model.SearchResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.http.*;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
@@ -23,7 +24,9 @@ public class GithubClient {
         this.baseUrl = baseUrl;
     }
 
+    @Cacheable(value = "githubSearchCache", key = "#query + '-' + #page + '-' + #perPage")
     public SearchResponse searchRepositories(String query, int page, int perPage) {
+        log.info("Fetching data from GitHub API for query={}, page={}, perPage={}", query, page, perPage);
         String url = baseUrl + "/search/repositories"
                 + "?q=" + query.replace(" ", "+")
                 + "&sort=stars"

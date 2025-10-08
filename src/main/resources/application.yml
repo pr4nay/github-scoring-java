@@ -2,3 +2,12 @@ app:
   github:
     base-url: https://api.github.com
     token: ${GITHUB_TOKEN:}  # optional PAT
+
+spring:
+  cache:
+    type: caffeine
+    caffeine:
+      cache:
+        githubSearchCache:
+          maximum-size: 1000
+          expire-after-write: 5m
